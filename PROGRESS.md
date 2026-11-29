@@ -23,15 +23,15 @@ Last updated: 29 November 2026, evening IST.
 
 ## Not verified
 - Real speech recognition and speech output, on any device.
-- `docker compose up` (Docker is not installed on the build machine).
+- Live link: the first Pages deploy failed; Pages must be enabled in the repository settings.
 - Expanded Round 2 FAQ answers and full rules (not seen).
-- The GitHub workflows (they run only after a push).
+- Pushed to https://github.com/DrunkTrader/rasta-bolo. The GitHub check (tests and `docker compose up`) passed.
 
 ## Decisions
 - Rules instead of an AI service: no keys, testable, cannot invent a step.
 - Card stored in the link, no database: nothing to leak from a server; cost is that a link cannot be withdrawn.
 - One evaluator pass in place of the harness's 5 to 15 rounds, because the deadline is a day away.
-- No git commits yet: waiting for permission.
+- Committed as DrunkTrader with the GitHub noreply address and no co-author line.
 
 ## Needed from Neeraj
 1. A public GitHub repository for the project, and permission to commit and push.

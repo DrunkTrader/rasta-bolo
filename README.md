@@ -86,7 +86,7 @@ Plain TypeScript, one build dependency, no AI service, no database. The server o
 - Hands-free voice commands, real location and a real phone are not tested.
 - Hindi and English only. The map link only gets a visitor near; its accuracy depends on the phone.
 - Needs a browser with speech recognition (Chrome) and usually internet. Voice quality depends on the device.
-- Docker files have not been run on the build machine.
+- Docker is not installed on the build machine; `docker compose up` passes in the GitHub check.
 
 ## Not new
 
