@@ -1,0 +1,7 @@
+node_modules/
+public/js/
+.env
+*.log
+.claude/
+# Local evaluation working files; headline results are in README and PROGRESS.
+gan-harness/

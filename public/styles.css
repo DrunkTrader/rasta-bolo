@@ -1,0 +1,97 @@
+/* Roadside milestone: yellow cap, whitewashed body, black lettering, sign green. */
+:root {
+  --ink: #1d1b16;
+  --paper: #f4efe2;
+  --stone: #fffdf6;
+  --cap: #f5b301;
+  --green: #0b6a4a;
+  --road: #35322b;
+  --warn: #9a3412;
+  --muted: #5d584c;
+  --line: 2px solid var(--ink);
+  font-family: system-ui, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 106.25%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; }
+#app { max-width: 34rem; margin: 0 auto; padding: 0 1rem; }
+h1, h2, p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 0 .75rem; border-bottom: 6px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.logo { flex: none; width: 2.5rem; height: 3rem; border: var(--line); border-radius: 1.25rem 1.25rem 2px 2px; background: linear-gradient(var(--cap) 45%, var(--stone) 45%); }
+h1 { font-size: 1.5rem; line-height: 1.15; font-weight: 800; }
+header p { font-size: .85rem; color: var(--muted); }
+.langs { display: flex; border: var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+.lang { border: 0; background: var(--stone); color: var(--ink); font: inherit; font-weight: 700; min-width: 2.9rem; min-height: 2.75rem; cursor: pointer; }
+.lang[aria-pressed="true"] { background: var(--ink); color: var(--stone); }
+
+main { display: grid; gap: 1.1rem; padding: 1.25rem 0 11rem; }
+body.visiting main { padding-bottom: 2rem; }
+.prompt:focus:not(:focus-visible) { outline: none; }
+.prompt { font-size: 1.45rem; line-height: 1.45; font-weight: 700; text-wrap: balance; }
+.heard { margin-top: .5rem; color: var(--muted); overflow-wrap: anywhere; }
+.heard:empty { display: none; }
+.notice { margin-top: .6rem; padding: .7rem .85rem; border-left: 6px solid var(--warn); background: var(--stone); }
+.hint { font-size: .82rem; line-height: 1.5; color: var(--muted); }
+
+/* The road runs behind the milestones. */
+.road { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: .85rem; }
+.road::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 1.35rem; width: .9rem; background: var(--road); border-radius: 1rem; }
+.road::after { content: ""; position: absolute; top: 1rem; bottom: 1rem; left: 1.74rem; width: 2px; background: repeating-linear-gradient(var(--cap) 0 9px, transparent 9px 18px); }
+.stone { position: relative; z-index: 1; display: grid; grid-template-columns: 3.6rem 1fr; gap: .75rem; align-items: stretch; }
+.road.fresh .stone { animation: arrive .3s ease-out both; }
+.marker { position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr; justify-items: center; border: var(--line); border-radius: 1.8rem 1.8rem 4px 4px; background: var(--stone); overflow: hidden; min-height: 4.4rem; }
+.marker b { justify-self: stretch; text-align: center; background: var(--cap); padding: .3rem 0 .1rem; border-bottom: var(--line); }
+.marker span { align-self: center; font-size: 1.55rem; line-height: 1; }
+.what { align-self: center; min-width: 0; padding: .7rem .9rem; background: var(--stone); border: var(--line); border-radius: 8px; font-size: 1.15rem; line-height: 1.5; overflow-wrap: anywhere; }
+.what small { display: block; margin-top: .3rem; font-size: .8rem; color: var(--muted); }
+mark { background: #ffe59a; color: inherit; padding: 0 .2em; }
+.current .what { border-width: 4px; border-color: var(--green); }
+.current .marker b { background: var(--green); color: #fff; }
+/* Move only: fading would let the road show through the milestones. */
+@keyframes arrive { from { transform: translateY(.5rem); } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; padding: .55rem 1rem; font: inherit; font-weight: 700; color: var(--ink); background: var(--stone); border: var(--line); border-radius: 8px; box-shadow: 0 3px 0 var(--ink); cursor: pointer; text-decoration: none; text-align: center; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn.go { background: var(--green); color: #fff; }
+.btn.quiet { background: transparent; box-shadow: none; justify-self: start; }
+.btn.wide { width: 100%; font-size: 1.15rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.choices .btn { flex: 1 1 8rem; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
+.share { display: grid; gap: .75rem; padding: 1rem; border: var(--line); border-radius: 8px; background: var(--stone); }
+.copyrow, .typeform { display: flex; gap: .5rem; }
+input { flex: 1; min-width: 0; min-height: 3rem; padding: .5rem .75rem; font: inherit; color: var(--ink); background: var(--stone); border: var(--line); border-radius: 8px; }
+.link { font-size: .8rem; }
+
+h2 { font-size: .95rem; margin-bottom: .5rem; }
+.samples { display: grid; gap: .5rem; }
+.samples h2 { margin: 0; }
+.sample { display: grid; gap: .15rem; text-align: left; padding: .65rem .85rem; font: inherit; color: var(--ink); background: var(--stone); border: 1px solid #b9b09a; border-left: 8px solid var(--cap); border-radius: 6px; cursor: pointer; }
+.sample span { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+.saved { padding: .85rem; border: 1px dashed var(--ink); border-radius: 8px; }
+.saved p { margin-bottom: .6rem; overflow-wrap: anywhere; }
+
+/* One thumb-sized microphone, always within reach. */
+.dock { position: fixed; inset: auto 0 0 0; z-index: 5; display: grid; justify-items: center; gap: .35rem; padding: .5rem 1rem calc(.9rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--paper) 25%); pointer-events: none; }
+.dock > * { pointer-events: auto; }
+.status { font-weight: 700; padding: .1rem .7rem; background: var(--paper); border-radius: 999px; }
+.mic { width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 4px solid var(--ink); background: var(--cap); box-shadow: 0 5px 0 var(--ink); cursor: pointer; display: grid; place-items: center; }
+.mic:disabled { background: #d6d0c0; cursor: default; }
+.glyph { width: 1.25rem; height: 2.1rem; border-radius: 1rem; background: var(--ink); position: relative; top: -.35rem; }
+.glyph::after { content: ""; position: absolute; left: -.55rem; right: -.55rem; top: .9rem; height: 1.7rem; border: 3px solid var(--ink); border-top: 0; border-radius: 0 0 1.5rem 1.5rem; }
+.listening .mic { background: #d9480f; animation: pulse 1.2s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(217 72 15 / .55); } 100% { box-shadow: 0 0 0 1.4rem rgb(217 72 15 / 0); } }
+.btn.stop { position: absolute; right: max(1rem, calc(50% - 8rem)); bottom: 2rem; }
+
+.visit { font-size: 1.35rem; margin: 0; }
+.ride { padding: .75rem .9rem; border: var(--line); border-radius: 8px; background: var(--stone); font-weight: 700; line-height: 1.5; }
+.ride.listening { background: #ffe59a; }
+.pager { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: .5rem; position: sticky; bottom: .75rem; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
